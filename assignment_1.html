@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Floral Gallery</title>
+    <style>
+        :root {
+            --primary-bg: #1a1a1a;
+            --accent-color: #ff7eb3;
+            --text-color: #ffffff;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background: linear-gradient(135deg, #121212 0%, #2c3e50 100%);
+            color: var(--text-color);
+            margin: 0; 
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h2 { 
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .underline {
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #333;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            height: 300px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item::after {
+            content: 'View Image';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2;
+            border: 1px solid white;
+            padding: 10px 20px;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+            filter: brightness(50%) blur(2px);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px); 
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: white;
+            font-size: 50px;
+            font-weight: 200;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-container { grid-template-columns: 1fr; }
+            .gallery-item { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Botanical Collection</h2>
+        <div class="underline"></div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-item"><img src="https://i.pinimg.com/1200x/b7/97/23/b79723540b87c59ac1ce4d3d58f56a5b.jpg" alt="Flower 1"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/757889/pexels-photo-757889.jpeg?cs=srgb&dl=pexels-mariannaole-757889.jpg&fm=jpg" alt="Flower 2"></div>
+        <div class="gallery-item"><img src="https://hips.hearstapps.com/hmg-prod/images/peony-flower-67ab7733b0f8a.jpg?crop=0.880xw:0.660xh;0.0609xw,0.0144xh&resize=1200:*" alt="Flower 3"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563467743682-704cc8ccb9c6?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJldHR5JTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D" alt="Flower 4"></div>
+        <div class="gallery-item"><img src="https://t3.ftcdn.net/jpg/13/65/70/76/360_F_1365707655_ptcFPAz5DfDVuYTUqLfXdJLPucYpsRw6.jpg" alt="Flower 5"></div>
+        <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR91T5cQ0XHYtzuT3X3A7LOTuIM7s41KtWTaw&s" alt="Flower 6"></div>
+        <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdfsLbniYD3dtx-c5f2YEIoC_YUyeeq6Tf6_6mOUCyKi2Vrr9sLhLsAayN4EmfLffs9fA&usqp=CAU" alt="Flower 7"></div>
+        <div class="gallery-item"><img src="https://shilpaahuja.com/wp-content/uploads/2018/07/top-beautiful-flowers-around-the-world-colorful-buds-colors-ideas-blossom-daffodil.jpg" alt="Flower 8"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="" alt="Popup">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+
+        galleryItems.forEach(image => {
+            image.addEventListener('click', () => {
+                lightbox.style.display = 'flex';
+                setTimeout(() => lightbox.classList.add('active'), 10);
+                lightboxImg.src = image.src;
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            setTimeout(() => lightbox.style.display = 'none', 300);
+        };
+
+        closeBtn.addEventListener('click', closeLightbox);
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== lightboxImg) closeLightbox();
+        });
+    </script>
+</body>
+</html>
